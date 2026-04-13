@@ -1,0 +1,393 @@
+/* popup.css — Dark mode UI */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 400px;
+  min-height: 200px;
+  max-height: 600px;
+  overflow-y: auto;
+  background-color: #0f0f1a;
+  color: #e0e0e0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+body::-webkit-scrollbar { width: 6px; }
+body::-webkit-scrollbar-track { background: #0f0f1a; }
+body::-webkit-scrollbar-thumb { background: #3a3a5a; border-radius: 3px; }
+
+/* --- Header --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-bottom: 1px solid rgba(108, 92, 231, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 20px;
+  color: #6C5CE7;
+  filter: drop-shadow(0 0 8px rgba(108, 92, 231, 0.5));
+}
+
+.header h1 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.btn-clear {
+  background: none;
+  border: 1px solid #2a2a4a;
+  color: #6a6a8a;
+  font-size: 13px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-clear:hover {
+  border-color: #e74c3c;
+  color: #e74c3c;
+  background: rgba(231, 76, 60, 0.08);
+}
+
+/* --- Empty state --- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 36px;
+  margin-bottom: 14px;
+  opacity: 0.4;
+}
+
+.empty-state p {
+  color: #6a6a8a;
+  font-size: 13px;
+}
+
+.empty-hint {
+  margin-top: 6px;
+  font-size: 11px !important;
+  color: #4a4a6a !important;
+}
+
+/* --- Stream list --- */
+.stream-list { padding: 10px; }
+
+/* --- Stream card --- */
+.stream-card {
+  background: rgba(22, 33, 62, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(108, 92, 231, 0.1);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  transition: all 0.2s;
+}
+
+.stream-card:hover {
+  border-color: rgba(108, 92, 231, 0.35);
+  background: rgba(22, 33, 62, 0.8);
+}
+
+.stream-url {
+  font-size: 10px;
+  color: #4a4a6a;
+  word-break: break-all;
+  margin-bottom: 10px;
+  display: block;
+  max-height: 28px;
+  overflow: hidden;
+  font-family: 'SF Mono', 'Menlo', monospace;
+}
+
+.stream-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.badge-quality {
+  background: rgba(108, 92, 231, 0.15);
+  color: #a29bfe;
+  border: 1px solid rgba(108, 92, 231, 0.2);
+}
+
+.badge-source {
+  background: rgba(0, 206, 209, 0.1);
+  color: #00cec9;
+  border: 1px solid rgba(0, 206, 209, 0.15);
+}
+
+.badge-master {
+  background: rgba(253, 203, 110, 0.12);
+  color: #fdcb6e;
+  border: 1px solid rgba(253, 203, 110, 0.2);
+}
+
+/* --- Action buttons --- */
+.stream-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-download {
+  background: linear-gradient(135deg, #6C5CE7, #5a4bd1);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+  width: 100%;
+}
+
+.btn-download:hover {
+  background: linear-gradient(135deg, #7c6cf7, #6a5be1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(108, 92, 231, 0.35);
+}
+
+.btn-download:active { transform: translateY(0); }
+
+.btn-download:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --- Quality dropdown --- */
+.quality-select {
+  width: 100%;
+  padding: 8px 12px;
+  background: #0f0f1a;
+  color: #e0e0e0;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236a6a8a' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.quality-select:focus {
+  outline: none;
+  border-color: #6C5CE7;
+}
+
+.quality-select option {
+  background: #0f0f1a;
+  color: #e0e0e0;
+}
+
+/* --- Master playlist buttons --- */
+.master-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-best {
+  background: linear-gradient(135deg, #6C5CE7, #5a4bd1);
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex: 1;
+}
+
+.btn-best:hover {
+  background: linear-gradient(135deg, #7c6cf7, #6a5be1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(108, 92, 231, 0.35);
+}
+
+.btn-best:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-choose {
+  background: rgba(108, 92, 231, 0.1);
+  color: #a29bfe;
+  border: 1px solid rgba(108, 92, 231, 0.25);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-choose:hover {
+  background: rgba(108, 92, 231, 0.2);
+  border-color: #6C5CE7;
+}
+
+.btn-choose:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --- Download area --- */
+.download-area {
+  padding: 14px 18px;
+  background: linear-gradient(180deg, rgba(22, 33, 62, 0.9), rgba(15, 15, 26, 0.95));
+  border-top: 1px solid rgba(108, 92, 231, 0.15);
+  position: sticky;
+  bottom: 0;
+}
+
+.download-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+#downloadStatus { color: #a29bfe; font-weight: 500; }
+#downloadPercent { color: #6C5CE7; font-weight: 700; font-size: 13px; }
+
+.progress-bar {
+  height: 8px;
+  background: #1a1a2e;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6C5CE7, #a29bfe);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.download-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#downloadSegments { font-size: 11px; color: #5a5a7a; }
+
+.btn-cancel {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+  border: 1px solid rgba(231, 76, 60, 0.2);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-cancel:hover { background: rgba(231, 76, 60, 0.2); }
+
+/* --- Progress states --- */
+#downloadStatus.status-converting { color: #fdcb6e; }
+#downloadStatus.status-complete { color: #00cec9; }
+
+/* --- Status bar --- */
+.status-bar {
+  padding: 8px 18px;
+  font-size: 11px;
+  color: #4a4a6a;
+  border-top: 1px solid rgba(42, 42, 74, 0.5);
+  text-align: center;
+}
+
+/* --- Toasts --- */
+.toast {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(30, 30, 50, 0.95);
+  backdrop-filter: blur(8px);
+  color: #dfe6e9;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  z-index: 100;
+  animation: fadeInUp 0.3s ease;
+  border: 1px solid #2a2a4a;
+}
+
+.toast-error {
+  border-color: rgba(231, 76, 60, 0.4);
+  background: rgba(231, 76, 60, 0.12);
+  color: #ff6b6b;
+}
+
+.toast-success {
+  border-color: rgba(0, 206, 209, 0.4);
+  background: rgba(0, 206, 209, 0.12);
+  color: #00cec9;
+}
+
+.toast-info {
+  border-color: rgba(116, 185, 255, 0.4);
+  background: rgba(116, 185, 255, 0.12);
+  color: #74b9ff;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}

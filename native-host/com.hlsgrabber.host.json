@@ -1,0 +1,7 @@
+{
+  "name": "com.hlsgrabber.host",
+  "description": "HLS Grabber - Conversion TS vers MP4 via ffmpeg",
+  "path": "/Users/thomasdachicourt/Desktop/extention chrom/native-host/hlsgrabber_host.py",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://gmmnnopmnhoiggkbfllhhhgmcgpfcgkb/"]
+}

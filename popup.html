@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+  <title>HLS Downloader</title>
+</head>
+<body>
+  <!-- En-tête -->
+  <header class="header">
+    <div class="header-title">
+      <span class="logo">&#9655;</span>
+      <h1>HLS Downloader</h1>
+    </div>
+    <button id="clearBtn" class="btn-clear" title="Tout effacer">
+      &#128465;
+    </button>
+  </header>
+
+  <!-- Zone de contenu principal -->
+  <div id="content">
+    <!-- Message quand aucun flux n'est détecté -->
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">&#128269;</div>
+      <p>Aucun flux M3U8 détecté sur cette page.</p>
+      <p class="empty-hint">Lancez une vidéo pour que je puisse la détecter !</p>
+    </div>
+
+    <!-- Liste des flux détectés -->
+    <div id="streamList" class="stream-list" style="display: none;"></div>
+
+    <!-- Barre de statut (nombre de flux + doublons ignorés) -->
+    <div id="statusBar" class="status-bar" style="display: none;"></div>
+  </div>
+
+  <!-- Zone de téléchargement / progression -->
+  <div id="downloadArea" class="download-area" style="display: none;">
+    <div class="download-info">
+      <span id="downloadStatus">Téléchargement en cours...</span>
+      <span id="downloadPercent">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+    </div>
+    <div class="download-details">
+      <span id="downloadSegments">0 / 0 segments</span>
+      <button id="cancelBtn" class="btn-cancel">Annuler</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
